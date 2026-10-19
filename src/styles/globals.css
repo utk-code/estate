@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/Satoshi-Variable.woff2') format('woff2-variations');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist';
+  src: url('/fonts/Geist-Variable.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Custom font fallback definitions for requested typography */
+@font-face {
+  font-family: 'Maison Neue Extended';
+  src: local('Maison Neue Extended'), local('MaisonNeueExtended-Bold');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'ambroise-francois-std';
+  src: local('ambroise-francois-std'), local('Ambroise Francois Std');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'sloop-script-three';
+  src: local('sloop-script-three'), local('Sloop Script Three');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@theme {
+  --font-italiana: 'Cinzel', 'Playfair Display', Georgia, serif;
+  --font-bodoni: 'Cinzel', 'Playfair Display', serif;
+  --font-cinzel: 'Cinzel', serif;
+  --font-syne: 'Syne', sans-serif;
+  --font-instrument: 'Instrument Serif', Georgia, serif;
+  --font-maison: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-ambroise: 'Cinzel', 'Playfair Display', serif;
+  --font-sloop: 'Plus Jakarta Sans', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  --color-gold: #c5a880;
+  --color-gold-light: #e6d5bc;
+  --color-gold-dark: #8c7353;
+  --color-obsidian: #08090a;
+  --color-onyx: #121316;
+  --color-glass: rgba(18, 19, 22, 0.7);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+}
+
+:root {
+  --font-maison-val: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-ambroise-val: 'Cinzel', 'Playfair Display', serif;
+}
+
+/* Explicit custom typography utility classes: Clean, rounded contemporary sans */
+.font-italiana,
+.font-\[\'Italiana\'\],
+.font-bodoni,
+.font-\[\'Bodoni_Moda\'\] {
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  letter-spacing: 0.03em;
+}
+
+.font-cinzel,
+.font-\[\'Cinzel\'\] {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-maison,
+.font-\[\'Maison_Neue_Extended\'\] {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.015em;
+}
+
+.font-ambroise,
+.font-\[\'ambroise-francois-std\'\] {
+  font-family: 'ambroise-francois-std', 'Cormorant Garamond', serif;
+  letter-spacing: -0.01em;
+}
+
+.font-sloop,
+.font-\[\'sloop-script-three\'\] {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 0.15em;
+}
+
+/* Glassmorphism primitives */
+.luxury-glass {
+  background: rgba(14, 15, 18, 0.65);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.luxury-glass-hover:hover {
+  background: rgba(22, 24, 28, 0.8);
+  border-color: rgba(197, 168, 128, 0.3);
+}
+
+/* Smooth Lenis custom layout */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #08090a;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(197, 168, 128, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(197, 168, 128, 0.5);
+}
+
+/* Performance & GPU Composite Acceleration */
+.gpu-layer {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+/* Content visibility optimization for below-the-fold sections */
+.content-visibility-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 800px;
+}
+
+/* Accessibility: WCAG 2.2 AA Respect Prefers Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.001s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
