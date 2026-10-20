@@ -218,27 +218,39 @@ export const CanvasScroller: React.FC<CanvasScrollerProps> = ({
     window.addEventListener('resize', handleResize);
     renderFrame(0);
 
-    // Initialize Lenis Smooth Scroll
+    // Initialize Lenis Smooth Scroll with ultra-responsive, low-latency configuration
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 0.45,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 1.0,
-      touchMultiplier: 1.5,
+      wheelMultiplier: 1.15,
+      touchMultiplier: 1.2,
     });
     (window as any).lenis = lenis;
 
     const updatePlayhead = (progress: number) => {
       const clampedProgress = Math.max(0, Math.min(1, progress));
       const frame = Math.min(
-        Math.floor(clampedProgress * (totalFrames - 1)),
+        Math.max(0, Math.floor(clampedProgress * (totalFrames - 1))),
         totalFrames - 1
       );
-      // Guard: only dispatch and redraw when frame changes or progress delta is significant
+
+      // Fast-scroll origin clamp: when near the top, immediately snap to frame 0
+      if (clampedProgress <= 0.008) {
+        if (currentFrameRef.current !== 0 || lastReportedProgressRef.current !== 0) {
+          currentFrameRef.current = 0;
+          lastReportedProgressRef.current = 0;
+          priorityLoad(0);
+          renderFrame(0);
+          onFrameUpdate?.(0, 0);
+        }
+        return;
+      }
+
       if (
         frame === currentFrameRef.current &&
-        Math.abs(clampedProgress - lastReportedProgressRef.current) < 0.004
+        Math.abs(clampedProgress - lastReportedProgressRef.current) < 0.002
       ) {
         return;
       }
@@ -260,8 +272,9 @@ export const CanvasScroller: React.FC<CanvasScrollerProps> = ({
       }
     };
 
-    // Lenis is the primary smooth scroll controller emitting passive scroll ticks
+    // Both Lenis and native passive scroll listener to eliminate input lag
     lenis.on('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
     const lenisRaf = (time: number) => {
       lenis.raf(time * 1000);
@@ -271,6 +284,7 @@ export const CanvasScroller: React.FC<CanvasScrollerProps> = ({
 
     return () => {
       window.removeEventListener('resize', handleResize);
+      window.removeEventListener('scroll', handleScroll);
       lenis.off('scroll', handleScroll);
       gsap.ticker.remove(lenisRaf);
       lenis.destroy();

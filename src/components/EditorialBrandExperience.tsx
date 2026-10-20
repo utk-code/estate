@@ -9,10 +9,8 @@ import {
   ChevronDown, 
   ArrowRight, 
   Check, 
-  Layers, 
-  Compass, 
   ShieldCheck, 
-  Maximize2 
+  ExternalLink 
 } from 'lucide-react';
 
 interface EditorialBrandExperienceProps {
@@ -20,10 +18,7 @@ interface EditorialBrandExperienceProps {
 }
 
 export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> = ({ onOpenInquiry }) => {
-  // Buy box active spec selector tab
   const [selectedSpec, setSelectedSpec] = useState<'12400' | 'grounds' | 'pool'>('12400');
-  
-  // Accordion open/close state
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const toggleFaq = (idx: number) => {
@@ -52,11 +47,10 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
   return (
     <div className="w-full bg-[#f8fafc] text-[#0f172a] select-text">
       {/* ──────────────────────────────────────────────────────────── */}
-      {/* 1. 4-COLUMN VALUE PROPOSITION BAR (Matching 4 Lemon Pillars in Image 1) */}
+      {/* 1. 4-COLUMN VALUE PROPOSITION BAR */}
       {/* ──────────────────────────────────────────────────────────── */}
       <section id="estate-pillars" className="w-full bg-white border-y border-[#e2e8f0] py-14 px-6 sm:px-10 lg:px-16">
         <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
-          {/* Pillar 1 */}
           <div className="flex flex-col items-center text-center space-y-3 group">
             <div className="w-12 h-12 rounded-full bg-[#f1f5f9] border border-[#cbd5e1] flex items-center justify-center text-[#0f172a] group-hover:bg-[#0f172a] group-hover:text-white transition-all duration-300">
               <Building2 className="w-5 h-5" />
@@ -69,7 +63,6 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
             </p>
           </div>
 
-          {/* Pillar 2 */}
           <div className="flex flex-col items-center text-center space-y-3 group">
             <div className="w-12 h-12 rounded-full bg-[#f1f5f9] border border-[#cbd5e1] flex items-center justify-center text-[#0f172a] group-hover:bg-[#0f172a] group-hover:text-white transition-all duration-300">
               <SunMedium className="w-5 h-5" />
@@ -82,7 +75,6 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
             </p>
           </div>
 
-          {/* Pillar 3 */}
           <div className="flex flex-col items-center text-center space-y-3 group">
             <div className="w-12 h-12 rounded-full bg-[#f1f5f9] border border-[#cbd5e1] flex items-center justify-center text-[#0f172a] group-hover:bg-[#0f172a] group-hover:text-white transition-all duration-300">
               <Trees className="w-5 h-5" />
@@ -95,7 +87,6 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
             </p>
           </div>
 
-          {/* Pillar 4 */}
           <div className="flex flex-col items-center text-center space-y-3 group">
             <div className="w-12 h-12 rounded-full bg-[#f1f5f9] border border-[#cbd5e1] flex items-center justify-center text-[#0f172a] group-hover:bg-[#0f172a] group-hover:text-white transition-all duration-300">
               <Sparkles className="w-5 h-5" />
@@ -111,57 +102,55 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
       </section>
 
       {/* ──────────────────────────────────────────────────────────── */}
-      {/* 2. FULL-WIDTH CINEMATIC PANORAMA BANNER (Matching Model Face Banner in Image 1) */}
+      {/* 2. FULL-WIDTH CINEMATIC PANORAMA BANNER (FIXED: Florida Pool Terrace, NO Fake Pill, NO Snow) */}
       {/* ──────────────────────────────────────────────────────────── */}
-      <section className="relative w-full h-[52vh] sm:h-[60vh] overflow-hidden flex items-center justify-center">
+      <section className="relative w-full h-[55vh] sm:h-[65vh] overflow-hidden flex items-center justify-center">
+        {/* Authentic Florida Pool Terrace image matching drone footage */}
         <img
-          src="./images/twilight-overhang.webp"
-          alt="Architectural Panorama"
-          className="absolute inset-0 w-full h-full object-cover brightness-[0.72] contrast-[1.08]"
+          src="./images/florida-estate-pool.webp"
+          alt="Florida Modern Estate Pool & Cantilevered Terrace"
+          className="absolute inset-0 w-full h-full object-cover brightness-[0.78] contrast-[1.05]"
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-[#0f172a]/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-black/40" />
         <div className="relative z-10 max-w-4xl mx-auto px-6 text-center text-white space-y-4">
-          <span className="text-[10px] sm:text-xs font-mono font-semibold tracking-[0.3em] uppercase bg-white/20 backdrop-blur-md px-4 py-1.5 rounded-xs border border-white/30">
-            A MONUMENT OF PHYSICAL PURITY
-          </span>
           <h2 className="font-cinzel text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-[0.05em] leading-tight drop-shadow-md">
             DESIGNED TO DISAPPEAR INTO NATURE, AND ENDURE FOR CENTURIES.
           </h2>
-          <p className="text-xs sm:text-sm md:text-base font-sans text-white/90 max-w-2xl mx-auto font-medium">
-            Every millimeter calculated to orchestrate morning light, ocean cross-breezes, and total privacy.
+          <p className="text-xs sm:text-sm md:text-base font-sans text-white/90 max-w-2xl mx-auto font-medium leading-relaxed">
+            Every millimeter calculated to orchestrate morning light, ocean cross-breezes, and complete privacy across 0.85 acres of Boca Raton deepwater frontage.
           </p>
         </div>
       </section>
 
       {/* ──────────────────────────────────────────────────────────── */}
-      {/* 3. ESTATE BUY-BOX & SPECIFICATION SELECTOR (Matching Dual Bottle & Buy-Box in Image 1) */}
+      {/* 3. ESTATE BUY-BOX & SPECIFICATION SELECTOR */}
       {/* ──────────────────────────────────────────────────────────── */}
       <section id="estate-dossier" className="w-full py-20 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left: Dual Architectural Image Presentation (7 cols) */}
+          {/* Left: Dual Architectural Photographs (7 cols) */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="relative aspect-[4/5] rounded-xs overflow-hidden border border-[#cbd5e1] bg-white shadow-xs group">
               <img
-                src="./images/facade.webp"
-                alt="The Sanctuary Exterior Elevation"
+                src="./images/florida-estate-facade.webp"
+                alt="The Sanctuary Exterior Elevation & Water Terrace"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 loading="lazy"
               />
-              <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-md px-3 py-1 text-[9px] font-mono font-semibold tracking-widest uppercase border border-[#e2e8f0] text-[#0f172a]">
-                FIG. 01 — MOTOR COURT & PORTAL
+              <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-md px-3 py-1 text-[9px] font-sans font-semibold tracking-widest uppercase border border-[#e2e8f0] text-[#0f172a]">
+                FIG. 01 — CANTILEVERED POOL TERRACE
               </div>
             </div>
 
             <div className="relative aspect-[4/5] rounded-xs overflow-hidden border border-[#cbd5e1] bg-white shadow-xs group">
               <img
-                src="./images/atrium.webp"
-                alt="The Sanctuary Gallery Atrium"
+                src="./images/great-room.webp"
+                alt="The Sanctuary Gallery Pavilion"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 loading="lazy"
               />
-              <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-md px-3 py-1 text-[9px] font-mono font-semibold tracking-widest uppercase border border-[#e2e8f0] text-[#0f172a]">
-                FIG. 02 — SUNKEN ATRIUM LOUNGE
+              <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-md px-3 py-1 text-[9px] font-sans font-semibold tracking-widest uppercase border border-[#e2e8f0] text-[#0f172a]">
+                FIG. 02 — 14-FT LIVING PAVILION
               </div>
             </div>
           </div>
@@ -169,13 +158,12 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
           {/* Right: Architectural Dossier & Acquisition Box (5 cols) */}
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-2">
-              <span className="text-[10px] font-mono font-bold tracking-[0.25em] text-[#64748b] uppercase">
+              <span className="text-[10px] font-sans font-bold tracking-[0.25em] text-[#64748b] uppercase">
                 COASTAL RESIDENTIAL MONOGRAPH · LOT 04
               </span>
               <h2 className="font-cinzel text-3xl sm:text-4xl font-bold uppercase tracking-[0.03em] text-[#0f172a]">
                 THE SANCTUARY RESIDENCE
               </h2>
-              {/* Star Rating Badge (like in Image 1) */}
               <div className="flex items-center gap-2 pt-1">
                 <div className="flex items-center text-[#0f172a]">
                   {[...Array(5)].map((_, i) => (
@@ -194,7 +182,7 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
               and a 75-foot cantilevered infinity lap pool overlooking native Florida flora.
             </p>
 
-            {/* Specification Selection Tabs (like Variant Selector in Image 1) */}
+            {/* Specification Selection Tabs */}
             <div className="space-y-2 pt-2">
               <label className="text-[10px] font-semibold tracking-widest text-[#64748b] uppercase">
                 SELECT MONOGRAPH CONFIGURATION:
@@ -233,14 +221,13 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
               </div>
             </div>
 
-            {/* Valuation & Acquisition Button (like ADD TO CART in Image 1) */}
+            {/* Valuation & Acquisition Button */}
             <div className="pt-4 space-y-3">
               <div className="flex items-baseline justify-between border-b border-[#e2e8f0] pb-3">
-                <span className="text-xs font-mono text-[#64748b] uppercase tracking-wider">OFFERED AT:</span>
+                <span className="text-xs font-sans text-[#64748b] uppercase tracking-wider">OFFERED AT:</span>
                 <span className="font-cinzel text-2xl font-bold text-[#0f172a] tracking-tight">$15,000,000 USD</span>
               </div>
 
-              {/* Bold Solid Black/Carbon CTA Button (matching Image 1) */}
               <button
                 onClick={onOpenInquiry}
                 className="w-full bg-[#0f172a] hover:bg-[#1e293b] active:scale-[0.99] text-white py-4 px-6 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] transition-all duration-200 cursor-pointer shadow-md rounded-xs flex items-center justify-center gap-3"
@@ -249,7 +236,7 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
                 <ArrowRight className="w-4 h-4" />
               </button>
 
-              <div className="flex items-center justify-center gap-6 pt-2 text-[10px] text-[#64748b] uppercase tracking-widest font-mono">
+              <div className="flex items-center justify-center gap-6 pt-2 text-[10px] text-[#64748b] uppercase tracking-widest font-sans">
                 <span className="flex items-center gap-1.5">
                   <Check className="w-3.5 h-3.5 text-[#0f172a]" /> ACCREDITED BUYERS
                 </span>
@@ -263,12 +250,12 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
       </section>
 
       {/* ──────────────────────────────────────────────────────────── */}
-      {/* 4. EXPLODED / ANATOMICAL BLUEPRINT SECTION (Matching Exploded Bottle in Image 1) */}
+      {/* 4. EXPLODED / ANATOMICAL BLUEPRINT SECTION */}
       {/* ──────────────────────────────────────────────────────────── */}
       <section id="estate-anatomy" className="w-full bg-white border-y border-[#e2e8f0] py-24 px-6 sm:px-10 lg:px-16">
         <div className="max-w-7xl mx-auto space-y-16">
           <div className="text-center space-y-3 max-w-2xl mx-auto">
-            <span className="text-[10px] font-mono font-bold tracking-[0.25em] text-[#64748b] uppercase">
+            <span className="text-[10px] font-sans font-bold tracking-[0.25em] text-[#64748b] uppercase">
               STRUCTURAL DISSECTION & ANATOMY
             </span>
             <h2 className="font-cinzel text-2xl sm:text-4xl font-bold uppercase tracking-[0.03em] text-[#0f172a]">
@@ -279,12 +266,12 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
             </p>
           </div>
 
-          {/* Exploded Layout: Left Callouts | Center Image | Right Callouts */}
+          {/* Exploded Layout */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left 3 Callouts */}
             <div className="lg:col-span-3 space-y-8 text-left lg:text-right">
               <div className="space-y-1.5">
-                <span className="text-[11px] font-mono font-bold text-[#0f172a] uppercase tracking-wider block">
+                <span className="text-[11px] font-sans font-bold text-[#0f172a] uppercase tracking-wider block">
                   POST-TENSIONED SLABS
                 </span>
                 <p className="text-xs text-[#475569] leading-relaxed">
@@ -293,7 +280,7 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
               </div>
 
               <div className="space-y-1.5">
-                <span className="text-[11px] font-mono font-bold text-[#0f172a] uppercase tracking-wider block">
+                <span className="text-[11px] font-sans font-bold text-[#0f172a] uppercase tracking-wider block">
                   HONED SILVER TRAVERTINE
                 </span>
                 <p className="text-xs text-[#475569] leading-relaxed">
@@ -302,7 +289,7 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
               </div>
 
               <div className="space-y-1.5">
-                <span className="text-[11px] font-mono font-bold text-[#0f172a] uppercase tracking-wider block">
+                <span className="text-[11px] font-sans font-bold text-[#0f172a] uppercase tracking-wider block">
                   ACOUSTIC ISOLATION
                 </span>
                 <p className="text-xs text-[#475569] leading-relaxed">
@@ -311,16 +298,16 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
               </div>
             </div>
 
-            {/* Center Monograph Visual (6 cols) */}
+            {/* Center Monograph Visual */}
             <div className="lg:col-span-6 flex justify-center">
               <div className="relative w-full max-w-md aspect-[3/4] rounded-xs overflow-hidden border border-[#cbd5e1] bg-[#f1f5f9] p-3 shadow-md">
                 <img
-                  src="./images/resort-terrace.webp"
-                  alt="Anatomical Architecture"
+                  src="./images/florida-estate-facade.webp"
+                  alt="Anatomical Architecture Core"
                   className="w-full h-full object-cover rounded-xs"
                   loading="lazy"
                 />
-                <div className="absolute top-6 left-6 bg-white/95 backdrop-blur-md px-3 py-1 border border-[#cbd5e1] text-[9px] font-mono font-bold tracking-widest uppercase text-[#0f172a]">
+                <div className="absolute top-6 left-6 bg-white/95 backdrop-blur-md px-3 py-1 border border-[#cbd5e1] text-[9px] font-sans font-bold tracking-widest uppercase text-[#0f172a]">
                   SECTION 03 // STRUCTURAL CORE
                 </div>
               </div>
@@ -329,7 +316,7 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
             {/* Right 3 Callouts */}
             <div className="lg:col-span-3 space-y-8 text-left">
               <div className="space-y-1.5">
-                <span className="text-[11px] font-mono font-bold text-[#0f172a] uppercase tracking-wider block">
+                <span className="text-[11px] font-sans font-bold text-[#0f172a] uppercase tracking-wider block">
                   10-FT PIVOT GLASS
                 </span>
                 <p className="text-xs text-[#475569] leading-relaxed">
@@ -338,7 +325,7 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
               </div>
 
               <div className="space-y-1.5">
-                <span className="text-[11px] font-mono font-bold text-[#0f172a] uppercase tracking-wider block">
+                <span className="text-[11px] font-sans font-bold text-[#0f172a] uppercase tracking-wider block">
                   MARINE BRONZE HARDWARE
                 </span>
                 <p className="text-xs text-[#475569] leading-relaxed">
@@ -347,7 +334,7 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
               </div>
 
               <div className="space-y-1.5">
-                <span className="text-[11px] font-mono font-bold text-[#0f172a] uppercase tracking-wider block">
+                <span className="text-[11px] font-sans font-bold text-[#0f172a] uppercase tracking-wider block">
                   BIOMETRIC AUTOMATION
                 </span>
                 <p className="text-xs text-[#475569] leading-relaxed">
@@ -360,90 +347,90 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
       </section>
 
       {/* ──────────────────────────────────────────────────────────── */}
-      {/* 5. MACRO MATERIALITY TEXTURE GRID (Matching 3 Macro Cards in Image 1) */}
+      {/* 5. MACRO MATERIALITY TEXTURE GRID (FIXED: Real Travertine, Real Stucco, Real Bronze) */}
       {/* ──────────────────────────────────────────────────────────── */}
       <section id="estate-materiality" className="w-full py-24 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto space-y-12">
         <div className="text-center space-y-2">
-          <span className="text-[10px] font-mono font-bold tracking-[0.25em] text-[#64748b] uppercase">
+          <span className="text-[10px] font-sans font-bold tracking-[0.25em] text-[#64748b] uppercase">
             PHYSICAL ELEMENTS
           </span>
           <h2 className="font-cinzel text-2xl sm:text-4xl font-bold uppercase tracking-[0.03em] text-[#0f172a]">
             HOW THE RESIDENCE BREATHES — NATURALLY
           </h2>
           <p className="text-xs sm:text-sm text-[#475569] font-sans">
-            Three core earth materials that maintain tactile thermal comfort throughout the seasons.
+            Three core architectural materials that maintain tactile thermal comfort throughout the coastal seasons.
           </p>
         </div>
 
-        {/* 3 Rounded Texture Cards (like Lemon Extract, Soothing Aloe, Hyaluronic Acid in Image 1) */}
+        {/* 3 Real Texture Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Card 1 */}
+          {/* Card 1: Real Travertine Stone */}
           <div className="group relative rounded-2xl overflow-hidden border border-[#cbd5e1] bg-white shadow-xs hover:shadow-lg transition-all duration-300">
             <div className="relative aspect-[4/5] overflow-hidden">
               <img
-                src="./images/travertine-swatch.webp"
-                alt="Honed Silver Travertine"
+                src="./images/real-travertine.webp"
+                alt="Honed Silver Travertine Stone Texture"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-white space-y-1.5">
-                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#cbd5e1] font-semibold">
+                <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#cbd5e1] font-semibold">
                   ELEMENT 01
                 </span>
                 <h3 className="font-cinzel text-lg font-bold tracking-wide uppercase">
                   HONED TRAVERTINE
                 </h3>
                 <p className="text-xs text-white/80 line-clamp-2">
-                  Tactile unpolished limestone maintaining cool barefoot temperatures under midday Florida sun.
+                  Porous unpolished limestone maintaining cool barefoot temperatures under midday Florida sun.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Card 2 */}
+          {/* Card 2: Real White Mineral Stucco */}
           <div className="group relative rounded-2xl overflow-hidden border border-[#cbd5e1] bg-white shadow-xs hover:shadow-lg transition-all duration-300">
             <div className="relative aspect-[4/5] overflow-hidden">
               <img
-                src="./images/calacatta-swatch.webp"
-                alt="Curved Mineral Stucco"
+                src="./images/real-stucco.webp"
+                alt="Hand-Troweled White Mineral Stucco"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-white space-y-1.5">
-                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#cbd5e1] font-semibold">
+                <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#cbd5e1] font-semibold">
                   ELEMENT 02
                 </span>
                 <h3 className="font-cinzel text-lg font-bold tracking-wide uppercase">
                   CURVED MINERAL STUCCO
                 </h3>
                 <p className="text-xs text-white/80 line-clamp-2">
-                  Seamless hand-troweled lime plaster that creates soft shadow diffusion across exterior curves.
+                  Seamless hand-troweled lime plaster that creates soft shadow diffusion across exterior facade curves.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Card 3 */}
+          {/* Card 3: Real Architectural Bronze */}
           <div className="group relative rounded-2xl overflow-hidden border border-[#cbd5e1] bg-white shadow-xs hover:shadow-lg transition-all duration-300">
             <div className="relative aspect-[4/5] overflow-hidden">
               <img
-                src="./images/bronze-swatch.webp"
-                alt="Tempered Bronze Glass"
+                src="./images/real-bronze.webp"
+                alt="Architectural Patinated Bronze Metal"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 text-white space-y-1.5">
-                <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-[#cbd5e1] font-semibold">
+                <span className="text-[10px] font-sans uppercase tracking-[0.2em] text-[#cbd5e1] font-semibold">
                   ELEMENT 03
                 </span>
                 <h3 className="font-cinzel text-lg font-bold tracking-wide uppercase">
                   PATINATED BRONZE
                 </h3>
                 <p className="text-xs text-white/80 line-clamp-2">
-                  Marine-alloy bronze trims and hardware that develop an organic protective patina over decades.
+                  Marine-alloy architectural bronze hardware that develops an organic protective patina against ocean salinity.
                 </p>
               </div>
             </div>
@@ -452,38 +439,12 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
       </section>
 
       {/* ──────────────────────────────────────────────────────────── */}
-      {/* 6. LIFESTYLE / HUMAN SCALE BANNER (Matching Hand Model Photo in Image 1) */}
-      {/* ──────────────────────────────────────────────────────────── */}
-      <section className="relative w-full h-[55vh] sm:h-[65vh] overflow-hidden">
-        <img
-          src="./images/great-room.webp"
-          alt="Great Room Interior"
-          className="w-full h-full object-cover"
-          loading="lazy"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent flex items-center">
-          <div className="max-w-xl px-8 sm:px-16 text-white space-y-4">
-            <span className="text-[10px] font-mono tracking-[0.25em] text-[#cbd5e1] uppercase font-semibold">
-              HUMAN PROPORTIONS · 14-FT CEILINGS
-            </span>
-            <h2 className="font-cinzel text-3xl sm:text-5xl font-bold uppercase tracking-[0.04em] leading-tight">
-              SCULPTED TO ENHANCE THE RHYTHM OF DAILY LIFE
-            </h2>
-            <p className="text-xs sm:text-sm text-white/85 font-sans leading-relaxed">
-              Expansive gallery volumes balanced by intimate acoustic retreat spaces. 
-              Floors that invite barefoot transit directly from master quarters to the morning water terrace.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ──────────────────────────────────────────────────────────── */}
-      {/* 7. CRITICAL ACCLAIM & REVIEWS (Matching 3 Testimonial Cards in Image 1) */}
+      {/* 6. CRITICAL ACCLAIM & REVIEWS */}
       {/* ──────────────────────────────────────────────────────────── */}
       <section className="w-full bg-white border-y border-[#e2e8f0] py-24 px-6 sm:px-10 lg:px-16">
         <div className="max-w-7xl mx-auto space-y-12">
           <div className="text-center space-y-2">
-            <span className="text-[10px] font-mono font-bold tracking-[0.25em] text-[#64748b] uppercase">
+            <span className="text-[10px] font-sans font-bold tracking-[0.25em] text-[#64748b] uppercase">
               CRITICAL MONOGRAPHS & PRESS
             </span>
             <h2 className="font-cinzel text-2xl sm:text-4xl font-bold uppercase tracking-[0.03em] text-[#0f172a]">
@@ -491,9 +452,7 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
             </h2>
           </div>
 
-          {/* 3 Testimonial Cards in Light Steel Styling (Matching Image 1) */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Review 1 */}
             <div className="bg-[#f1f5f9] border border-[#cbd5e1] rounded-2xl p-8 space-y-4 shadow-xs flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="flex items-center text-[#0f172a]">
@@ -511,11 +470,10 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
 
               <div className="pt-4 border-t border-[#cbd5e1] flex items-center justify-between text-xs font-semibold text-[#0f172a]">
                 <span>ARCHITECTURAL DIGEST</span>
-                <span className="text-[10px] font-mono text-[#64748b]">EDITORIAL SELECTION</span>
+                <span className="text-[10px] font-sans text-[#64748b]">EDITORIAL SELECTION</span>
               </div>
             </div>
 
-            {/* Review 2 */}
             <div className="bg-[#f1f5f9] border border-[#cbd5e1] rounded-2xl p-8 space-y-4 shadow-xs flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="flex items-center text-[#0f172a]">
@@ -533,11 +491,10 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
 
               <div className="pt-4 border-t border-[#cbd5e1] flex items-center justify-between text-xs font-semibold text-[#0f172a]">
                 <span>DWELL MONOGRAPH</span>
-                <span className="text-[10px] font-mono text-[#64748b]">ARCHITECTURAL ESSAY</span>
+                <span className="text-[10px] font-sans text-[#64748b]">ARCHITECTURAL ESSAY</span>
               </div>
             </div>
 
-            {/* Review 3 */}
             <div className="bg-[#f1f5f9] border border-[#cbd5e1] rounded-2xl p-8 space-y-4 shadow-xs flex flex-col justify-between">
               <div className="space-y-3">
                 <div className="flex items-center text-[#0f172a]">
@@ -555,7 +512,7 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
 
               <div className="pt-4 border-t border-[#cbd5e1] flex items-center justify-between text-xs font-semibold text-[#0f172a]">
                 <span>ROBB REPORT PRIVATE</span>
-                <span className="text-[10px] font-mono text-[#64748b]">ESTATE CRITIC</span>
+                <span className="text-[10px] font-sans text-[#64748b]">ESTATE CRITIC</span>
               </div>
             </div>
           </div>
@@ -563,11 +520,11 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
       </section>
 
       {/* ──────────────────────────────────────────────────────────── */}
-      {/* 8. ACQUISITION FAQ ACCORDION (Matching "YOU MIGHT STILL BE WONDERING..." in Image 1) */}
+      {/* 7. ACQUISITION FAQ ACCORDION */}
       {/* ──────────────────────────────────────────────────────────── */}
       <section id="estate-faq" className="w-full py-24 px-6 sm:px-10 lg:px-16 max-w-4xl mx-auto space-y-12">
         <div className="text-center space-y-2">
-          <span className="text-[10px] font-mono font-bold tracking-[0.25em] text-[#64748b] uppercase">
+          <span className="text-[10px] font-sans font-bold tracking-[0.25em] text-[#64748b] uppercase">
             COMMISSION INQUIRIES
           </span>
           <h2 className="font-cinzel text-2xl sm:text-4xl font-bold uppercase tracking-[0.03em] text-[#0f172a]">
@@ -575,7 +532,6 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
           </h2>
         </div>
 
-        {/* Accordion List */}
         <div className="border-t border-[#cbd5e1]">
           {faqItems.map((item, idx) => {
             const isOpen = openFaq === idx;
@@ -615,20 +571,21 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
       </section>
 
       {/* ──────────────────────────────────────────────────────────── */}
-      {/* 9. FINAL VIP CONCIERGE BANNER (Matching Lemon Grove Card in Image 1) */}
+      {/* 8. FINAL VIP CONCIERGE BANNER (FIXED: Florida Architectural Facade Background) */}
       {/* ──────────────────────────────────────────────────────────── */}
       <section className="relative w-full py-28 px-6 overflow-hidden flex items-center justify-center">
+        {/* Real modern Florida estate architecture with pool & palms */}
         <img
-          src="./images/facade.webp"
+          src="./images/florida-estate-facade.webp"
           alt="Estate Grounds"
-          className="absolute inset-0 w-full h-full object-cover brightness-[0.75]"
+          className="absolute inset-0 w-full h-full object-cover brightness-[0.72] contrast-[1.08]"
           loading="lazy"
         />
-        <div className="absolute inset-0 bg-[#0f172a]/40" />
+        <div className="absolute inset-0 bg-[#0f172a]/35" />
 
-        {/* Framed White Card (like in Image 1) */}
+        {/* Framed White Card */}
         <div className="relative z-10 max-w-2xl w-full bg-white/95 backdrop-blur-md rounded-2xl p-8 sm:p-12 text-center space-y-6 shadow-2xl border border-white/50">
-          <span className="text-[10px] font-mono font-bold tracking-[0.25em] text-[#64748b] uppercase block">
+          <span className="text-[10px] font-sans font-bold tracking-[0.25em] text-[#64748b] uppercase block">
             PRIVATE COMMISSIONS & SHOWINGS
           </span>
           <h2 className="font-cinzel text-2xl sm:text-4xl font-bold uppercase tracking-[0.03em] text-[#0f172a] leading-tight">
@@ -649,29 +606,80 @@ export const EditorialBrandExperience: React.FC<EditorialBrandExperienceProps> =
       </section>
 
       {/* ──────────────────────────────────────────────────────────── */}
-      {/* 10. CLEAN LIGHT STEEL FOOTER (Matching Minimalist Footer in Image 1) */}
+      {/* 9. OVERHAULED ARCHITECTURAL MONOGRAPH FOOTER (FIXED: Proper 4-Col Layout) */}
       {/* ──────────────────────────────────────────────────────────── */}
-      <footer className="w-full bg-[#f1f5f9] border-t border-[#cbd5e1] py-14 px-6 sm:px-10 lg:px-16 text-[#64748b]">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
-          <div className="space-y-1">
-            <span className="font-cinzel text-base font-bold tracking-[0.25em] text-[#0f172a] uppercase block">
-              THE SANCTUARY
-            </span>
-            <span className="text-xs font-mono tracking-widest text-[#64748b] uppercase">
-              BOCA RATON, FLORIDA · ARCHITECTURAL COMMISSION 2026
-            </span>
+      <footer className="w-full bg-[#f1f5f9] border-t border-[#cbd5e1] pt-16 pb-12 px-6 sm:px-10 lg:px-16 text-[#64748b]">
+        <div className="max-w-7xl mx-auto space-y-12">
+          {/* Main 4-Column Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12">
+            {/* Col 1: Brand & Monograph Credits (4 cols) */}
+            <div className="lg:col-span-4 space-y-4">
+              <span className="font-cinzel text-lg sm:text-xl font-bold tracking-[0.25em] text-[#0f172a] uppercase block">
+                THE SANCTUARY
+              </span>
+              <p className="text-xs font-sans text-[#475569] leading-relaxed max-w-sm">
+                An ultra-luxury residential commission exploring structural brutalism, post-tensioned concrete, and tropical minimalism.
+              </p>
+              <div className="pt-2 text-xs font-sans text-[#475569] space-y-1.5 tracking-wide">
+                <p><span className="font-semibold text-[#0f172a]">LOCATION:</span> BOCA RATON, FLORIDA 33432</p>
+                <p><span className="font-semibold text-[#0f172a]">BROKERAGE:</span> PRIVATE CLIENT RESIDENTIAL PARTNERS</p>
+                <p><span className="font-semibold text-[#0f172a]">ESCROW:</span> CHICAGO TITLE COMMERCIAL GROUP</p>
+              </div>
+            </div>
+
+            {/* Col 2: Spatial Index (3 cols) */}
+            <div className="lg:col-span-3 space-y-3">
+              <span className="text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#0f172a] block border-b border-[#cbd5e1] pb-2">
+                SPATIAL MONOGRAPH
+              </span>
+              <ul className="space-y-2 text-xs font-sans text-[#475569]">
+                <li><a href="#canvas-scroller-container" className="hover:text-[#0f172a] transition-colors">01 / The Residence Drone Flyover</a></li>
+                <li><a href="#estate-pillars" className="hover:text-[#0f172a] transition-colors">02 / Structural Pillars & Engineering</a></li>
+                <li><a href="#estate-dossier" className="hover:text-[#0f172a] transition-colors">03 / Architectural Dossier (12,400 Sq Ft)</a></li>
+                <li><a href="#estate-anatomy" className="hover:text-[#0f172a] transition-colors">04 / Anatomical Dissection & Slabs</a></li>
+                <li><a href="#estate-materiality" className="hover:text-[#0f172a] transition-colors">05 / Materiality (Travertine & Bronze)</a></li>
+              </ul>
+            </div>
+
+            {/* Col 3: Technical Specifications (3 cols) */}
+            <div className="lg:col-span-3 space-y-3">
+              <span className="text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#0f172a] block border-b border-[#cbd5e1] pb-2">
+                TECHNICAL DATA
+              </span>
+              <div className="space-y-2 text-xs font-sans text-[#475569]">
+                <p className="flex justify-between"><span>LIVING AREA:</span> <span className="font-semibold text-[#0f172a]">12,400 SQ FT</span></p>
+                <p className="flex justify-between"><span>PRIVATE GROUNDS:</span> <span className="font-semibold text-[#0f172a]">0.85 ACRES</span></p>
+                <p className="flex justify-between"><span>WATERFRONT FRONTAGE:</span> <span className="font-semibold text-[#0f172a]">180 LINEAR FT</span></p>
+                <p className="flex justify-between"><span>WIND THRESHOLD:</span> <span className="font-semibold text-[#0f172a]">185 MPH (CAT 5)</span></p>
+                <p className="flex justify-between"><span>AIRPORT PROXIMITY:</span> <span className="font-semibold text-[#0f172a]">11 MIN (BCT)</span></p>
+              </div>
+            </div>
+
+            {/* Col 4: Private Showing Action (2 cols) */}
+            <div className="lg:col-span-2 space-y-3">
+              <span className="text-[11px] font-sans font-bold uppercase tracking-[0.2em] text-[#0f172a] block border-b border-[#cbd5e1] pb-2">
+                ACQUISITIONS
+              </span>
+              <p className="text-xs text-[#475569] leading-relaxed">
+                Private showings arranged exclusively under mutual non-disclosure.
+              </p>
+              <button
+                onClick={onOpenInquiry}
+                className="w-full bg-[#0f172a] hover:bg-[#1e293b] text-white py-2.5 px-3 text-[10px] font-bold uppercase tracking-[0.16em] transition-all rounded-xs cursor-pointer shadow-xs"
+              >
+                REQUEST VIEWING
+              </button>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-8 text-xs font-semibold uppercase tracking-[0.15em] text-[#334155]">
-            <a href="#canvas-scroller-container" className="hover:text-[#0f172a] transition-colors">RESIDENCE</a>
-            <a href="#estate-pillars" className="hover:text-[#0f172a] transition-colors">SPECIFICATIONS</a>
-            <a href="#estate-anatomy" className="hover:text-[#0f172a] transition-colors">ANATOMY</a>
-            <a href="#estate-materiality" className="hover:text-[#0f172a] transition-colors">MATERIALITY</a>
-            <button onClick={onOpenInquiry} className="hover:text-[#0f172a] transition-colors cursor-pointer">ACQUISITION</button>
-          </div>
-
-          <div className="text-[11px] font-mono text-[#94a3b8]">
-            © 2026 THE SANCTUARY MONOGRAPH. ALL RIGHTS RESERVED.
+          {/* Bottom Hairline Bar */}
+          <div className="pt-8 border-t border-[#cbd5e1] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-sans text-[#64748b]">
+            <p className="font-medium tracking-wide">© 2026 THE SANCTUARY MONOGRAPH. ALL RIGHTS RESERVED.</p>
+            <div className="flex items-center gap-6 text-[#64748b] text-[11px] font-semibold tracking-wider">
+              <span>CONFIDENTIAL MEMORANDUM</span>
+              <span>•</span>
+              <span>EQUAL HOUSING OPPORTUNITY</span>
+            </div>
           </div>
         </div>
       </footer>

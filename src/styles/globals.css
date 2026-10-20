@@ -48,6 +48,7 @@
   --font-ambroise: 'Cinzel', 'Playfair Display', serif;
   --font-sloop: 'Plus Jakarta Sans', sans-serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
   /* Light Steel Color Tokens */
   --color-steel-50: #f8fafc;
@@ -107,6 +108,16 @@
 .font-\[\'sloop-script-three\'\] {
   font-family: 'Plus Jakarta Sans', sans-serif;
   letter-spacing: 0.15em;
+}
+
+/* Eliminate typewriter monospace and replace with crisp geometric architectural sans */
+.font-mono,
+code,
+pre,
+kbd,
+samp {
+  font-family: 'Geist', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+  letter-spacing: 0.12em;
 }
 
 /* Light Steel Glassmorphism primitives */

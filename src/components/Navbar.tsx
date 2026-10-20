@@ -21,56 +21,49 @@ export const Navbar: React.FC<NavbarProps> = React.memo(({
 
   return (
     <header className="fixed top-0 left-0 w-full z-50 transition-all pointer-events-auto">
-      {/* Top Thin Announcement Bar (like in Image 1) */}
-      <div className="bg-[#0f172a] text-white text-[9px] sm:text-[10px] tracking-[0.22em] font-semibold py-1.5 px-4 flex items-center justify-center gap-2 uppercase border-b border-[#1e293b]">
+      {/* Top Thin Announcement Bar */}
+      <div className="bg-[#0f172a] text-white text-[9px] sm:text-[10px] tracking-[0.24em] font-semibold py-1.5 px-4 flex items-center justify-center gap-2 uppercase border-b border-[#1e293b]">
         <ShieldCheck className="w-3 h-3 text-[#94a3b8]" />
         <span>PRIVATE COMMISSIONS & SHOWINGS BY INVITATION ONLY • BOCA RATON, FL • 12,400 SQ FT</span>
       </div>
 
       {/* Main Editorial Header */}
-      <nav className="backdrop-blur-md bg-white/90 border-b border-[#e2e8f0] px-4 py-3 sm:px-8 md:px-12 flex items-center justify-between shadow-xs">
-        {/* Left: Editorial Navigation Links */}
-        <div className="hidden lg:flex items-center gap-7 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#334155]">
+      <nav className="backdrop-blur-md bg-white/95 border-b border-[#e2e8f0] px-4 py-3 sm:px-8 md:px-12 flex items-center justify-between shadow-xs">
+        {/* Left: Brand Monogram & Editorial Navigation Links */}
+        <div className="flex items-center gap-6 sm:gap-8">
           <button 
-            onClick={() => scrollToSection('canvas-scroller-container')}
-            className="hover:text-[#0f172a] transition-colors cursor-pointer"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="font-cinzel text-sm sm:text-base font-bold tracking-[0.22em] text-[#0f172a] uppercase select-none cursor-pointer hover:opacity-80 transition-opacity"
           >
-            THE RESIDENCE
-          </button>
-          <button 
-            onClick={() => scrollToSection('estate-pillars')}
-            className="hover:text-[#0f172a] transition-colors cursor-pointer"
-          >
-            PILLARS
-          </button>
-          <button 
-            onClick={() => scrollToSection('estate-dossier')}
-            className="hover:text-[#0f172a] transition-colors cursor-pointer"
-          >
-            SPECIFICATIONS
-          </button>
-          <button 
-            onClick={() => scrollToSection('estate-anatomy')}
-            className="hover:text-[#0f172a] transition-colors cursor-pointer"
-          >
-            ANATOMY
-          </button>
-          <button 
-            onClick={() => scrollToSection('estate-materiality')}
-            className="hover:text-[#0f172a] transition-colors cursor-pointer"
-          >
-            MATERIALITY
-          </button>
-        </div>
-
-        {/* Center: Brand Wordmark (matching centered logo in Image 1) */}
-        <div className="flex flex-col items-center cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-          <span className="font-cinzel text-sm sm:text-base md:text-lg font-bold tracking-[0.25em] text-[#0f172a] uppercase select-none">
             THE SANCTUARY
-          </span>
-          <span className="text-[9px] tracking-[0.25em] font-mono text-[#64748b] uppercase hidden sm:block">
-            ARCHITECTURAL MONOGRAPH
-          </span>
+          </button>
+
+          <div className="hidden lg:flex items-center gap-6 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#475569]">
+            <button 
+              onClick={() => scrollToSection('estate-pillars')}
+              className="hover:text-[#0f172a] transition-colors cursor-pointer"
+            >
+              PILLARS
+            </button>
+            <button 
+              onClick={() => scrollToSection('estate-dossier')}
+              className="hover:text-[#0f172a] transition-colors cursor-pointer"
+            >
+              SPECIFICATIONS
+            </button>
+            <button 
+              onClick={() => scrollToSection('estate-anatomy')}
+              className="hover:text-[#0f172a] transition-colors cursor-pointer"
+            >
+              ANATOMY
+            </button>
+            <button 
+              onClick={() => scrollToSection('estate-materiality')}
+              className="hover:text-[#0f172a] transition-colors cursor-pointer"
+            >
+              MATERIALITY
+            </button>
+          </div>
         </div>
 
         {/* Right: Audio Toggle & Rectangular Dark Steel CTA */}

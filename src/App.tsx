@@ -10,8 +10,7 @@ import { EditorialBrandExperience } from './components/EditorialBrandExperience'
 import { CHAPTERS, Chapter, TOTAL_FRAMES } from './data/chapters';
 
 export const App: React.FC = () => {
-  const [currentFrame, setCurrentFrame] = useState<number>(0);
-  const [scrollProgress, setScrollProgress] = useState<number>(0);
+  const [scrollState, setScrollState] = useState<{ frame: number; progress: number }>({ frame: 0, progress: 0 });
   const [loadingProgress, setLoadingProgress] = useState<number>(0);
   const [isReady, setIsReady] = useState<boolean>(false);
   const [isMuted, setIsMuted] = useState<boolean>(true);
@@ -19,19 +18,22 @@ export const App: React.FC = () => {
 
   const totalFrames = TOTAL_FRAMES;
 
-  // Derive current chapter based on frame number
+  // Derive current chapter based on atomic scroll state with instant top clamp
   const currentChapter = useMemo<Chapter>(() => {
-    const frameNumber = currentFrame + 1;
+    // Top boundary protection: always chapter 1 near origin
+    if (scrollState.progress < 0.12 || scrollState.frame < 100) {
+      return CHAPTERS[0];
+    }
+    const frameNumber = scrollState.frame + 1;
     const found = CHAPTERS.find(
       (ch) => frameNumber >= ch.frameStart && frameNumber <= ch.frameEnd
     );
-    return found || (currentFrame > 200 ? CHAPTERS[CHAPTERS.length - 1] : CHAPTERS[0]);
-  }, [currentFrame]);
+    return found || (scrollState.frame > 200 ? CHAPTERS[CHAPTERS.length - 1] : CHAPTERS[0]);
+  }, [scrollState.frame, scrollState.progress]);
 
-  // Handle canvas frame & progress updates
+  // Handle canvas frame & progress updates synchronously
   const handleFrameUpdate = useCallback((frameIndex: number, progress: number) => {
-    setCurrentFrame(frameIndex);
-    setScrollProgress(progress);
+    setScrollState({ frame: frameIndex, progress });
   }, []);
 
   const handleLoadingProgress = useCallback((pct: number) => {
@@ -79,7 +81,7 @@ export const App: React.FC = () => {
       <Preloader progress={loadingProgress} isReady={isReady} />
 
       {/* Web Audio Ambient Soundscape */}
-      <SoundAmbiance isPlaying={!isMuted} progress={scrollProgress} />
+      <SoundAmbiance isPlaying={!isMuted} progress={scrollState.progress} />
 
       {/* Global Header Navigation with Top Announcement Bar */}
       <Navbar
@@ -99,14 +101,14 @@ export const App: React.FC = () => {
       {/* Framer Motion Architectural HUD & Narrative Overlays in Light Steel Palette */}
       <EditorialOverlays
         currentChapter={currentChapter}
-        progress={scrollProgress}
+        progress={scrollState.progress}
         onOpenInquiry={handleOpenInquiry}
       />
 
       {/* Floating Spatial Chapter Navigation Timeline Bar */}
       <ChapterPill
         currentChapter={currentChapter}
-        progress={scrollProgress}
+        progress={scrollState.progress}
         onSelectChapter={handleSelectChapter}
       />
 
