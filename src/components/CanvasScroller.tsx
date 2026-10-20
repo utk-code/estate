@@ -281,7 +281,7 @@ export const CanvasScroller: React.FC<CanvasScrollerProps> = ({
     <div
       id="canvas-scroller-container"
       ref={containerRef}
-      className="relative w-full h-[650vh] bg-[#08090a] select-none"
+      className="relative w-full h-[650vh] bg-[#f8fafc] select-none"
     >
       {/* Sticky Canvas Viewport (Cinematic Color Grading: Vivid, crisp, non-dull) */}
       <div className="sticky top-0 left-0 w-full h-screen overflow-hidden">

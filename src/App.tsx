@@ -6,9 +6,7 @@ import { ChapterPill } from './components/ChapterPill';
 import { InquiryDrawer } from './components/InquiryDrawer';
 import { Preloader } from './components/Preloader';
 import { SoundAmbiance } from './components/SoundAmbiance';
-import { SpecsSection } from './components/SpecsSection';
-import { HorizontalScrollGallery } from './components/HorizontalScrollGallery';
-import { CardlessMotionGallery } from './components/CardlessMotionGallery';
+import { EditorialBrandExperience } from './components/EditorialBrandExperience';
 import { CHAPTERS, Chapter, TOTAL_FRAMES } from './data/chapters';
 
 export const App: React.FC = () => {
@@ -44,7 +42,7 @@ export const App: React.FC = () => {
     setIsReady(true);
   }, []);
 
-  // Jump to specific chapter on timeline dot click
+  // Jump to specific chapter on timeline click
   const handleSelectChapter = useCallback((chapter: Chapter) => {
     const container = document.getElementById('canvas-scroller-container');
     const totalScrollable = container
@@ -76,21 +74,21 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <main className="relative bg-[#08090a] min-h-screen text-white select-none">
-      {/* Luxury Cinematic Preloader */}
+    <main className="relative bg-[#f8fafc] min-h-screen text-[#0f172a] select-none font-sans">
+      {/* Light Steel Editorial Preloader */}
       <Preloader progress={loadingProgress} isReady={isReady} />
 
       {/* Web Audio Ambient Soundscape */}
       <SoundAmbiance isPlaying={!isMuted} progress={scrollProgress} />
 
-      {/* Global Header Navigation */}
+      {/* Global Header Navigation with Top Announcement Bar */}
       <Navbar
         onOpenInquiry={handleOpenInquiry}
         isMuted={isMuted}
         onToggleMute={handleToggleMute}
       />
 
-      {/* Pinned Scrollytelling Canvas Engine */}
+      {/* Pinned Scrollytelling Canvas Engine (KEEPING THE SCROLL INTACT!) */}
       <CanvasScroller
         totalFrames={totalFrames}
         onFrameUpdate={handleFrameUpdate}
@@ -98,28 +96,22 @@ export const App: React.FC = () => {
         onLoaded={handleLoaded}
       />
 
-      {/* Framer Motion Architectural HUD & Narrative Overlays */}
+      {/* Framer Motion Architectural HUD & Narrative Overlays in Light Steel Palette */}
       <EditorialOverlays
         currentChapter={currentChapter}
         progress={scrollProgress}
         onOpenInquiry={handleOpenInquiry}
       />
 
-      {/* Floating Spatial Chapter Navigation Pill */}
+      {/* Floating Spatial Chapter Navigation Timeline Bar */}
       <ChapterPill
         currentChapter={currentChapter}
         progress={scrollProgress}
         onSelectChapter={handleSelectChapter}
       />
 
-      {/* GSAP ScrollTrigger Pinned Horizontal Walkthrough Gallery */}
-      <HorizontalScrollGallery onOpenInquiry={handleOpenInquiry} />
-
-      {/* Cardless Organic Kinetic Architectural Gallery with Framer Motion Parallax & 3D Tilt */}
-      <CardlessMotionGallery onOpenInquiry={handleOpenInquiry} />
-
-      {/* Post-Scroll Specifications Dossier & Private Valuation */}
-      <SpecsSection onOpenInquiry={handleOpenInquiry} />
+      {/* Complete Editorial Brand Experience (Matching Image 1's Layout & Image 2's Light Steel Palette) */}
+      <EditorialBrandExperience onOpenInquiry={handleOpenInquiry} />
 
       {/* VIP Private Showing & Acquisition Slide-Over Drawer */}
       <InquiryDrawer
